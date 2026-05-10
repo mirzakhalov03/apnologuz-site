@@ -6,25 +6,26 @@ type Dict = Record<string, string>;
 
 const dictionaries: Record<Lang, Dict> = {
   uz: {
-    "nav.learn": "Bilish",
-    "nav.symptoms": "Belgilari",
-    "nav.treatment": "Davolash",
+    "nav.about": "Biz haqimizda",
+    "nav.services": "Xizmatlar",
     "nav.clinic": "Klinikamiz",
+    "nav.conferences": "Konferensiyalar",
     "nav.contact": "Aloqa",
     "nav.quiz": "Uyqu testi",
 
-    "mega.learn.title": "Apnoe haqida bilib oling",
-    "mega.learn.desc": "Asoslar, sabablari va xavf omillaridan boshlab.",
-    "mega.symptoms.title": "Belgilarni taniing",
-    "mega.symptoms.desc": "Hurrak, charchoq, kunduzgi uyquchanlik.",
-    "mega.treatment.title": "Davolash variantlari",
-    "mega.treatment.desc": "CPAP, BiPAP, jarrohlik va turmush tarzi.",
+    "mega.about.title": "Biz haqimizda",
+    "mega.about.desc": "O'zbekiston Apnologlari jamiyati va uning missiyasi.",
+    "mega.services.title": "Bizning xizmatlar",
+    "mega.services.desc": "CPAP, BiPAP, jarrohlik va turmush tarzi bo'yicha xizmatlar.",
     "mega.clinic.title": "Bizning klinikamiz",
     "mega.clinic.desc": "Toshkentdagi ilg'or uyqu laboratoriyasi.",
+    "mega.conferences.title": "Konferensiyalar",
+    "mega.conferences.desc": "Uyqu tibbiyoti bo'yicha ilmiy anjumanlar va tadbirlar.",
 
-    "hero.eyebrow": "Toshkentdagi uyqu apnoesi markazi",
-    "hero.title": "Yaxshi uyqu — yaxshi hayot uchun.",
-    "hero.sub": "Apnolog.uz — uyqu apnoesi diagnostikasi va davolanishi bo'yicha O'zbekistondagi ishonchli ma'lumot va shifo manbasi.",
+    "hero.eyebrow": "Uyqu apnoesi markazi",
+    "hero.title": "Sifatli uyqu — yaxshi hayot uchun.",
+    "hero.sub":
+      "Apnolog.uz — uyqu apnoesi diagnostikasi va davolanishi bo'yicha O'zbekistondagi ishonchli ma'lumot va shifo manbasi.",
     "hero.cta": "Boshlash",
     "hero.ctaAlt": "Uyqu testidan o'ting",
 
@@ -37,7 +38,8 @@ const dictionaries: Record<Lang, Dict> = {
 
     "exp.eyebrow": "Bizning shifokorlarimiz",
     "exp.title": "Tajribali mutaxassislar jamoasi",
-    "exp.sub": "Pulmonologiya, otolaringologiya va uyqu tibbiyoti bo'yicha sertifikatlangan shifokorlar.",
+    "exp.sub":
+      "Pulmonologiya, otolaringologiya va uyqu tibbiyoti bo'yicha sertifikatlangan shifokorlar.",
 
     "res.eyebrow": "Resurslar",
     "res.title": "Yuklab olinadigan qo'llanmalar va FAQ",
@@ -58,25 +60,26 @@ const dictionaries: Record<Lang, Dict> = {
     "footer.send": "Yuborish",
   },
   ru: {
-    "nav.learn": "Узнать",
-    "nav.symptoms": "Симптомы",
-    "nav.treatment": "Лечение",
+    "nav.about": "О нас",
+    "nav.services": "Услуги",
     "nav.clinic": "Клиника",
+    "nav.conferences": "Конференции",
     "nav.contact": "Контакты",
     "nav.quiz": "Тест на сон",
 
-    "mega.learn.title": "Узнайте об апноэ",
-    "mega.learn.desc": "Основы, причины и факторы риска.",
-    "mega.symptoms.title": "Распознайте симптомы",
-    "mega.symptoms.desc": "Храп, усталость, дневная сонливость.",
-    "mega.treatment.title": "Варианты лечения",
-    "mega.treatment.desc": "CPAP, BiPAP, хирургия и образ жизни.",
+    "mega.about.title": "О нас",
+    "mega.about.desc": "Общество апнологов Узбекистана и его миссия.",
+    "mega.services.title": "Наши услуги",
+    "mega.services.desc": "CPAP, BiPAP, хирургия и услуги по образу жизни.",
     "mega.clinic.title": "Наша клиника",
     "mega.clinic.desc": "Современная сомнологическая лаборатория в Ташкенте.",
+    "mega.conferences.title": "Конференции",
+    "mega.conferences.desc": "Научные конференции и мероприятия по медицине сна.",
 
     "hero.eyebrow": "Центр апноэ сна в Ташкенте",
     "hero.title": "Хороший сон — для лучшей жизни.",
-    "hero.sub": "Apnolog.uz — авторитетный источник информации и помощи по диагностике и лечению апноэ сна в Узбекистане.",
+    "hero.sub":
+      "Apnolog.uz — авторитетный источник информации и помощи по диагностике и лечению апноэ сна в Узбекистане.",
     "hero.cta": "Начать",
     "hero.ctaAlt": "Пройти тест на сон",
 

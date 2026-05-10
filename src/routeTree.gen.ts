@@ -11,9 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TreatmentRouteImport } from './routes/treatment'
 import { Route as SymptomsRouteImport } from './routes/symptoms'
+import { Route as ServicesRouteImport } from './routes/services'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ConferencesRouteImport } from './routes/conferences'
 import { Route as ClinicRouteImport } from './routes/clinic'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
 const TreatmentRoute = TreatmentRouteImport.update({
@@ -26,6 +29,11 @@ const SymptomsRoute = SymptomsRouteImport.update({
   path: '/symptoms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnRoute = LearnRouteImport.update({
   id: '/learn',
   path: '/learn',
@@ -36,9 +44,19 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConferencesRoute = ConferencesRouteImport.update({
+  id: '/conferences',
+  path: '/conferences',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ClinicRoute = ClinicRouteImport.update({
   id: '/clinic',
   path: '/clinic',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -49,26 +67,35 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/clinic': typeof ClinicRoute
+  '/conferences': typeof ConferencesRoute
   '/contact': typeof ContactRoute
   '/learn': typeof LearnRoute
+  '/services': typeof ServicesRoute
   '/symptoms': typeof SymptomsRoute
   '/treatment': typeof TreatmentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/clinic': typeof ClinicRoute
+  '/conferences': typeof ConferencesRoute
   '/contact': typeof ContactRoute
   '/learn': typeof LearnRoute
+  '/services': typeof ServicesRoute
   '/symptoms': typeof SymptomsRoute
   '/treatment': typeof TreatmentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/clinic': typeof ClinicRoute
+  '/conferences': typeof ConferencesRoute
   '/contact': typeof ContactRoute
   '/learn': typeof LearnRoute
+  '/services': typeof ServicesRoute
   '/symptoms': typeof SymptomsRoute
   '/treatment': typeof TreatmentRoute
 }
@@ -76,28 +103,46 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/clinic'
+    | '/conferences'
     | '/contact'
     | '/learn'
+    | '/services'
     | '/symptoms'
     | '/treatment'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/clinic' | '/contact' | '/learn' | '/symptoms' | '/treatment'
+  to:
+    | '/'
+    | '/about'
+    | '/clinic'
+    | '/conferences'
+    | '/contact'
+    | '/learn'
+    | '/services'
+    | '/symptoms'
+    | '/treatment'
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/clinic'
+    | '/conferences'
     | '/contact'
     | '/learn'
+    | '/services'
     | '/symptoms'
     | '/treatment'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   ClinicRoute: typeof ClinicRoute
+  ConferencesRoute: typeof ConferencesRoute
   ContactRoute: typeof ContactRoute
   LearnRoute: typeof LearnRoute
+  ServicesRoute: typeof ServicesRoute
   SymptomsRoute: typeof SymptomsRoute
   TreatmentRoute: typeof TreatmentRoute
 }
@@ -118,6 +163,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SymptomsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn': {
       id: '/learn'
       path: '/learn'
@@ -132,11 +184,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/conferences': {
+      id: '/conferences'
+      path: '/conferences'
+      fullPath: '/conferences'
+      preLoaderRoute: typeof ConferencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/clinic': {
       id: '/clinic'
       path: '/clinic'
       fullPath: '/clinic'
       preLoaderRoute: typeof ClinicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -151,12 +217,25 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   ClinicRoute: ClinicRoute,
+  ConferencesRoute: ConferencesRoute,
   ContactRoute: ContactRoute,
   LearnRoute: LearnRoute,
+  ServicesRoute: ServicesRoute,
   SymptomsRoute: SymptomsRoute,
   TreatmentRoute: TreatmentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

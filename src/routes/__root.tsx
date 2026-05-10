@@ -76,10 +76,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Apnolog.uz — Uyqu apnoesi markazi" },
-      { name: "description", content: "Apnolog.uz — uyqu apnoesi diagnostikasi va davolash bo'yicha O'zbekistondagi yetakchi tibbiy markaz." },
+      {
+        name: "description",
+        content:
+          "Apnolog.uz — uyqu apnoesi diagnostikasi va davolash bo'yicha O'zbekistondagi yetakchi tibbiy markaz.",
+      },
       { name: "author", content: "Apnolog.uz" },
       { property: "og:title", content: "Apnolog.uz — Sleep Apnea Foundation" },
-      { property: "og:description", content: "Authoritative sleep apnea diagnosis and treatment in Uzbekistan." },
+      {
+        property: "og:description",
+        content: "Authoritative sleep apnea diagnosis and treatment in Uzbekistan.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
@@ -119,7 +126,9 @@ function RootComponent() {
       <I18nProvider>
         <div className="min-h-screen flex flex-col">
           <SiteHeader />
-          <main className="flex-1"><Outlet /></main>
+          <main className="flex-1">
+            <Outlet />
+          </main>
           <SiteFooter />
         </div>
       </I18nProvider>
