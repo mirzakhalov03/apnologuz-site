@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(file '/Users/mn.afridi/Downloads/Apnology files \\(2\\)/'*)",
+      "Bash(npm run *)"
+    ]
+  }
+}

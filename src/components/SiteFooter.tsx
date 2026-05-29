@@ -2,6 +2,7 @@ import { useState } from "react";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { sendContactForm } from "@/lib/telegram";
+import logo from "@/assets/logo.png";
 
 export function SiteFooter() {
   const { t, lang } = useI18n();
@@ -26,9 +27,7 @@ export function SiteFooter() {
       <div className="container-page py-16 grid gap-12 md:grid-cols-2 lg:grid-cols-3">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-md bg-primary text-primary-foreground grid place-items-center font-serif text-lg">
-              A
-            </div>
+            <img src={logo} alt="Apnolog.uz" className="h-9 w-9 object-contain" />
             <div className="font-serif text-lg font-semibold">
               Apnolog<span className="text-primary">.uz</span>
             </div>

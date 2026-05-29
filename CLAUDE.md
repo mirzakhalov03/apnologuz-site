@@ -5,17 +5,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev        # dev server at http://localhost:8080
-npm run build      # production build (Cloudflare Workers via wrangler)
+npm run dev        # Vite dev server at http://localhost:8080
+npm run build      # vite build + scripts/prerender.mjs → static output in dist/client
+npm run build:dev  # build in development mode (unminified, for debugging)
+npm run preview    # serve the production build locally
 npm run lint       # ESLint
-npm run format     # Prettier
+npm run format     # Prettier (writes in place)
 ```
 
-No test suite is configured.
+No test suite is configured. Both `bun.lock` and `package-lock.json` are committed; the project was scaffolded by Lovable (bun), but the `npm run *` scripts above work either way.
 
 ## Architecture
 
-This is a **TanStack Start** (SSR) app deployed to **Cloudflare Workers**, using React 19, Tailwind CSS v4, and shadcn/ui (new-york style).
+This is a **TanStack Start** app that is **pre-rendered to static HTML and deployed to Vercel**, using React 19, Tailwind CSS v4, and shadcn/ui (new-york style). It is a marketing/clinic site for Apnolog.uz (a sleep-apnea clinic) — content-heavy, no real backend; the only outbound integration is `src/lib/telegram.ts`.
 
 ### Routing
 
@@ -32,9 +34,15 @@ All UI strings go through `src/lib/i18n.tsx`. The `dictionaries` object holds fl
 - `@import url(...)` for Google Fonts **must stay at the very top** of `styles.css` (PostCSS requirement).
 - Fonts: `Playfair Display` (serif, headings) and `Inter` (sans, body). Apply via `font-serif` / `font-sans` utility classes.
 
-### Server entry
+### Build & deployment
 
-`src/server.ts` is the Cloudflare Worker entry point. It wraps TanStack Start's SSR handler and normalises catastrophic h3 errors into branded 500 pages. `vite.config.ts` is intentionally minimal — the `@lovable.dev/vite-tanstack-config` preset bundles TanStack Start, React, Tailwind, path aliases, and Cloudflare support. Do **not** add those plugins manually.
+The site ships to **Vercel as static files**, not a running server. `npm run build` runs `vite build` and then `scripts/prerender.mjs`, which calls `dist/server/server.js` once per route and writes the resulting HTML to `dist/client/<route>/index.html` (Vercel's `outputDirectory`). `vercel.json` enables `cleanUrls` and rewrites every path to `/index.html` so client-side routing handles anything not pre-rendered.
+
+⚠️ The route list in `scripts/prerender.mjs` is **hardcoded** — when you add a route under `src/routes/`, add its path there too or it won't be pre-rendered (it will still work via the SPA fallback, just without static HTML/SEO).
+
+`src/server.ts` wraps TanStack Start's SSR handler and normalises catastrophic h3 errors into branded 500 pages (see `src/lib/error-page.ts` / `src/lib/error-capture.ts`); `vite.config.ts` redirects TanStack Start's server entry to it. **Cloudflare is intentionally disabled** (`cloudflare: false` in `vite.config.ts`) — `wrangler.jsonc` is leftover from the original scaffold and is not used by the Vercel deployment.
+
+`vite.config.ts` is intentionally minimal — the `@lovable.dev/vite-tanstack-config` preset bundles TanStack Start, React, Tailwind, path aliases, and (optional) Cloudflare support. Do **not** add those plugins manually.
 
 ### shadcn/ui
 
