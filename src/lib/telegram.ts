@@ -1,5 +1,10 @@
-const BOT_TOKEN = "8744584453:AAHgPLrK5cc3xANeOY9PFVzlPynPsQ3gX2Q";
-const ADMIN_IDS = [1997053096, 762049305];
+const BOT_TOKEN = import.meta.env.VITE_TELEGRAM_BOT_TOKEN as string | undefined;
+const ADMIN_IDS = ((import.meta.env.VITE_TELEGRAM_ADMIN_IDS as string | undefined) ?? "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean)
+  .map(Number)
+  .filter((n) => Number.isFinite(n));
 
 export async function sendContactForm(data: {
   name: string;
@@ -7,6 +12,12 @@ export async function sendContactForm(data: {
   message: string;
   phone?: string;
 }) {
+  if (!BOT_TOKEN) {
+    throw new Error("Missing VITE_TELEGRAM_BOT_TOKEN env var");
+  }
+  if (ADMIN_IDS.length === 0) {
+    throw new Error("Missing VITE_TELEGRAM_ADMIN_IDS env var");
+  }
   const lines = [
     "📬 <b>Yangi xabar (Apnolog.uz)</b>",
     "",
@@ -19,7 +30,7 @@ export async function sendContactForm(data: {
     .filter((l) => l !== null)
     .join("\n");
 
-  await Promise.all(
+  const results = await Promise.all(
     ADMIN_IDS.map((chatId) =>
       fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
         method: "POST",
@@ -28,4 +39,8 @@ export async function sendContactForm(data: {
       }),
     ),
   );
+
+  if (results.some((r) => !r.ok)) {
+    throw new Error("Failed to send Telegram message");
+  }
 }
